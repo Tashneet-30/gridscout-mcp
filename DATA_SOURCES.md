@@ -6,9 +6,9 @@
 
 | Domain | Dataset / API | URL | Format | License / Access Notes |
 |---|---|---|---|---|
-| Apartment Buildings (MURBs) | City of Toronto – Apartment Building Registration (RentSafeTO) | https://open.toronto.ca/dataset/apartment-building-registration/ | CKAN Datastore JSON / CSV | Open Government Licence – Toronto |
+| Apartment Buildings (MURBs) | City of Toronto – RentSafeTO Registration + Evaluations (joined by `RSN` for exact lat/lon) | https://open.toronto.ca/dataset/apartment-building-registration/ | CKAN CSV (Nominatim cache fallback) | Open Government Licence – Toronto |
 | Transit Stops | City of Toronto – Merged GTFS (TTC Routes and Schedules) | https://open.toronto.ca/dataset/merged-gtfs-ttc-routes-and-schedules/ | GTFS ZIP (`stops.txt`) | Open Government Licence – Toronto |
-| Existing EV Chargers | NREL / NRCan Alternative Fuel Stations API (`country=CA`) | https://developer.nrel.gov/docs/transportation/alt-fuel-stations-v1/ | REST JSON / CSV | Public U.S./Canada shared dataset (free API key or `DEMO_KEY`) |
+| Existing EV Chargers | NLR (formerly NREL) / NRCan Alternative Fuel Stations API (`country=CA`) | https://developer.nlr.gov/docs/transportation/alt-fuel-stations-v1/ | REST JSON / CSV | Public U.S./Canada shared dataset (free API key or `DEMO_KEY`) |
 | Community EV Chargers | Open Charge Map API | https://openchargemap.org/site/develop/api | REST JSON | CC BY 4.0 (free API key recommended) |
 | EV Registrations by FSA | Ontario Data Catalogue – Electric Vehicles in Ontario by FSA | https://data.ontario.ca/ | CSV / XLSX / JSON | Open Government Licence – Ontario |
 | Census & Boundaries | Statistics Canada 2021 Census Profile API (WDS) & FSA Boundaries (Cat. 92-179-X) | https://www12.statcan.gc.ca/wds-sdw/2021profile-profil2021-eng.cfm | REST JSON / Shapefile | Statistics Canada Open Licence |

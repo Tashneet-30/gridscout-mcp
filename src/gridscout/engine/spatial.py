@@ -59,6 +59,10 @@ def find_candidates(
         params_stops = []
 
     where_sql = " AND ".join(filters)
+    # Exact conservative lat/lon bounding-box prefilter avoids evaluating Haversine across all
+    # city-scale (building x stop) pairs (cuts 500x9802 = 4.9M pairs down to ~5k).
+    lat_pad = (max_transit_distance_m / 111_000.0) + 0.002
+    lon_pad = (max_transit_distance_m / 75_000.0) + 0.002
     sql = f"""
     WITH filtered_stops AS (
         SELECT stop_id, stop_name, mode, latitude, longitude
@@ -88,7 +92,9 @@ def find_candidates(
                 ORDER BY {dist_expr} ASC, t.stop_id ASC
             ) AS rn
         FROM buildings b
-        CROSS JOIN filtered_stops t
+        JOIN filtered_stops t
+          ON abs(b.latitude - t.latitude) <= ?
+         AND abs(b.longitude - t.longitude) <= ?
         WHERE {where_sql}
     )
     SELECT
@@ -122,7 +128,9 @@ def find_candidates(
     ORDER BY p.distance_to_transit_m ASC, p.units DESC, p.building_id ASC
     LIMIT ?
     """
-    rows = conn.execute(sql, [*params_stops, *params, max_transit_distance_m, limit]).fetchall()
+    rows = conn.execute(
+        sql, [*params_stops, lat_pad, lon_pad, *params, max_transit_distance_m, limit]
+    ).fetchall()
     return [
         CandidateBuilding(
             building_id=r[0],

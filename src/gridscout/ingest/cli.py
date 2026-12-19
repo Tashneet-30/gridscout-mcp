@@ -10,6 +10,7 @@ from gridscout.config import DEFAULT_DB_PATH
 from gridscout.ingest.sample_toronto import seed_demo_toronto
 from gridscout.ingest.toronto import (
     ingest_nrel_ev_stations,
+    ingest_ontario_ev_fsa,
     ingest_open_charge_map,
     ingest_toronto_rentsafeto,
     ingest_ttc_gtfs,
@@ -28,6 +29,18 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--db-path", default=str(DEFAULT_DB_PATH), help="Path to DuckDB file.")
     parser.add_argument(
+        "--building-limit",
+        type=int,
+        default=1000,
+        help="Maximum buildings to ingest in live mode (default: 1000).",
+    )
+    parser.add_argument(
+        "--max-geocode",
+        type=int,
+        default=0,
+        help="Max OSM Nominatim fallback lookups for rows missing Evaluation coords (1 req/sec).",
+    )
+    parser.add_argument(
         "--include-ocm",
         action="store_true",
         help="In live mode, also supplement stations from Open Charge Map.",
@@ -41,14 +54,25 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[gridscout-ingest] Loaded SYNTHETIC_DEMO Toronto bundle -> {args.db_path}")
             print(json.dumps(counts, indent=2))
         else:
-            b = ingest_toronto_rentsafeto(conn)
+            b = ingest_toronto_rentsafeto(
+                conn,
+                limit=args.building_limit,
+                max_nominatim_geocode=args.max_geocode,
+            )
+            f = ingest_ontario_ev_fsa(conn, toronto_only=True)
             t = ingest_ttc_gtfs(conn)
             s = ingest_nrel_ev_stations(conn, city="Toronto", state="ON", country="CA")
             ocm = ingest_open_charge_map(conn) if args.include_ocm else 0
             print(f"[gridscout-ingest] Live ingestion complete -> {args.db_path}")
             print(
                 json.dumps(
-                    {"buildings": b, "transit_stops": t, "nrel_stations": s, "ocm_stations": ocm},
+                    {
+                        "buildings": b,
+                        "fsa_stats": f,
+                        "transit_stops": t,
+                        "nlr_stations": s,
+                        "ocm_stations": ocm,
+                    },
                     indent=2,
                 )
             )
