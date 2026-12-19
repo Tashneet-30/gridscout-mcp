@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Environment & secrets
+.env
+.env.local
+
+# Local data artifacts (reproducible via `gridscout-ingest`)
+data/raw/
+data/processed/*.duckdb
+data/processed/*.duckdb.wal
+data/processed/*.parquet
+evals/results/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

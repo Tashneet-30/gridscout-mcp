@@ -1,0 +1,56 @@
+{
+  "profile_id": "oeb_toronto_rpp_2026_11",
+  "utility": "Ontario Energy Board RPP / Toronto Hydro (commodity benchmark)",
+  "currency": "CAD",
+  "effective_date": "2026-11-01",
+  "source_url": "https://www.oeb.ca/",
+  "notes": "Commodity rates effective Nov 1, 2026 (winter TOU/Tiered schedule). Does not include variable local delivery, regulatory charges, or HST unless delivery_adder_cad_per_kwh is applied.",
+  "ontario_electricity_rebate_pct": 15.7,
+  "delivery_adder_cad_per_kwh": 0.045,
+  "plans": {
+    "tou_winter": {
+      "label": "Time-of-Use (Winter)",
+      "periods_cad_per_kwh": {
+        "on_peak": 0.189,
+        "mid_peak": 0.146,
+        "off_peak": 0.091
+      },
+      "schedule_notes": "Weekdays: On-Peak 7am-11am & 5pm-7pm; Mid-Peak 11am-5pm; Off-Peak 7pm-7am, weekends & holidays."
+    },
+    "ulo": {
+      "label": "Ultra-Low Overnight (ULO)",
+      "periods_cad_per_kwh": {
+        "ultra_low_overnight": 0.037,
+        "weekend_off_peak": 0.091,
+        "mid_peak": 0.146,
+        "on_peak": 0.377
+      },
+      "schedule_notes": "ULO 11pm-7am daily; Weekend Off-Peak 7am-11pm; Weekday Mid-Peak 7am-4pm & 9pm-11pm; Weekday On-Peak 4pm-9pm."
+    },
+    "tiered_winter": {
+      "label": "Tiered (Winter)",
+      "periods_cad_per_kwh": {
+        "tier_1": 0.112,
+        "tier_2": 0.132
+      },
+      "schedule_notes": "Residential winter threshold: first 1,000 kWh/month at Tier 1, above at Tier 2."
+    }
+  },
+  "default_charging_mix": {
+    "tou_winter": {
+      "on_peak": 0.10,
+      "mid_peak": 0.15,
+      "off_peak": 0.75
+    },
+    "ulo": {
+      "ultra_low_overnight": 0.70,
+      "weekend_off_peak": 0.15,
+      "mid_peak": 0.10,
+      "on_peak": 0.05
+    },
+    "tiered_winter": {
+      "tier_1": 0.20,
+      "tier_2": 0.80
+    }
+  }
+}
